@@ -74,7 +74,7 @@ jobs:
 
       - name: Create release
         if: steps.get_next_version.outputs.hasNextVersion == 'true'
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ steps.get_next_version.outputs.tag }}
           generate_release_notes: true
