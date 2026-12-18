@@ -138,7 +138,7 @@ case "${1:-}" in
     ;;
 
   firewall)
-    api_request GET "/api/v1/users/$NETCUP_USER_ID/firewall-policies?limit=500"
+    api_request GET "/api/v1/users/$NETCUP_USER_ID/firewall-policies?limit=200"
     policies=$API_RESPONSE
     matches=$(jq --arg name "$FIREWALL_POLICY_NAME" '[.[] | select(.name == $name)]' <<<"$policies")
     if [[ $(jq 'length' <<<"$matches") -gt 1 ]]; then
