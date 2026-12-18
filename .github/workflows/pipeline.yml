@@ -43,9 +43,13 @@ jobs:
             ansible-playbook --syntax-check -i 'localhost,' "$playbook"
           done
       - name: Netcup helper syntax check
-        run: bash -n modules/provision_server/netcup_api.sh modules/provision_server/netcup_auth.sh modules/provision_server/test_netcup_auth.sh
+        run: bash -n modules/provision_server/netcup_api.sh modules/provision_server/netcup_auth.sh modules/provision_server/test_netcup_auth.sh modules/provision_server/test_netcup_firewall.sh
       - name: Netcup authentication helper test
         run: bash modules/provision_server/test_netcup_auth.sh
+      - name: Netcup firewall helper test
+        run: bash modules/provision_server/test_netcup_firewall.sh
+      - name: terraform test (provision_server)
+        run: terraform -chdir=modules/provision_server test
       - name: PostgreSQL helper syntax check
         run: bash -n modules/setup_postgres_schema/provision.sh
       - name: Server update helper syntax check

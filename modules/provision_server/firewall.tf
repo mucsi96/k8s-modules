@@ -35,13 +35,27 @@ locals {
 # DNS and installation traffic. No egress rule is defined, so implicit egress
 # remains ACCEPT. SSH and the k3s API are reachable only through Twingate.
 data "http" "firewall_policies" {
-  url             = "${trimsuffix(var.netcup_api_url, "/")}/api/v1/users/${var.netcup_user_id}/firewall-policies?limit=500"
+  url             = "${trimsuffix(var.netcup_api_url, "/")}/api/v1/users/${var.netcup_user_id}/firewall-policies?limit=200"
   request_headers = local.netcup_headers
+
+  lifecycle {
+    postcondition {
+      condition     = self.status_code == 200
+      error_message = "The Netcup SCP API did not list the firewall policies."
+    }
+  }
 }
 
 data "http" "interface_firewall" {
   url             = "${trimsuffix(var.netcup_api_url, "/")}/api/v1/servers/${var.netcup_server_id}/interfaces/${local.interface_mac}/firewall"
   request_headers = local.netcup_headers
+
+  lifecycle {
+    postcondition {
+      condition     = self.status_code == 200
+      error_message = "The Netcup SCP API did not return the interface firewall."
+    }
+  }
 }
 
 locals {
